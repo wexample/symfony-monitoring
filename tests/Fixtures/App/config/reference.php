@@ -1274,6 +1274,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     tsconfig_path?: scalar|Param|null, // Default: null
  *     default_color_scheme?: scalar|Param|null, // Default: null
  *     develop_toolbar?: bool|Param, // Default: false
+ *     agent_routes?: array<string, scalar|Param|null>,
  *     themes?: array<string, list<scalar|Param|null>>,
  *     date_locale?: scalar|Param|null, // Default: null
  *     front_paths?: array<string, scalar|Param|null>,
