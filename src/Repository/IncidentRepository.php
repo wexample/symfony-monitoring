@@ -72,6 +72,22 @@ class IncidentRepository extends AbstractRepository
     }
 
     /**
+     * The active incidents — open or acknowledged — of a source, whatever its
+     * type: those of a heartbeat or a remote no longer declared, say.
+     *
+     * @return list<Incident>
+     */
+    public function findActiveBySourceKey(string $sourceKey): array
+    {
+        return $this->queryByStatuses(IncidentStatus::active())
+            ->andWhere('incident.sourceKey = :sourceKey')
+            ->setParameter('sourceKey', $sourceKey)
+            ->orderBy('incident.lastSeenAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * @param list<IncidentStatus> $statuses
      */
     private function queryByStatuses(array $statuses): QueryBuilder

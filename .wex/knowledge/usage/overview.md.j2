@@ -48,3 +48,12 @@ $this->incidents->ignore($incident, $user, 'Known, accepted.');        // repeat
 ```
 
 Each change dispatches `IncidentChangedEvent` — the incident, what changed, who decided —, which the alert and the history listen to. With symfony-activity, the application keeps them by enabling the `monitoring` category.
+
+From the command line, with no one as author — the incidents of a heartbeat or a remote renamed or removed, which nothing will recover:
+
+```bash
+php bin/console monitoring:incident:resolve 01a21838-0462-77f4-97fd-93e2e56e1c5b
+php bin/console monitoring:incident:resolve --source=app:import:portraits --source=app:import:an-debates --note="Heartbeats renamed."
+```
+
+`--source` takes every active incident of that source key, whatever its type.

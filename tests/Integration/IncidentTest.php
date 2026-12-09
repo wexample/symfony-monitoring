@@ -4,7 +4,9 @@ namespace Wexample\SymfonyMonitoring\Tests\Integration;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
+use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Console\Tester\CommandTester;
 use Wexample\PhpRemote\Class\RemoteReporter;
 use Wexample\SymfonyCheck\Enum\Severity;
 use Wexample\SymfonyMonitoring\Class\IncidentSource;
@@ -156,6 +158,23 @@ class IncidentTest extends KernelTestCase
         $this->assertSame(IncidentStatus::Resolved, $this->incident($source, HeartbeatService::CODE_MISSED)->getStatus());
         $this->assertSame(IncidentStatus::Resolved, $this->incident($source, HeartbeatService::CODE_FAILED)->getStatus());
         $this->assertNotNull($this->entityManager->getRepository(Heartbeat::class)->findOneBy(['key' => 'app:import:nightly-run'])->getLastSuccessAt());
+    }
+
+    public function testTheCommandResolvesASourcesActiveIncidents(): void
+    {
+        $renamed = IncidentSource::heartbeat('app:import:portraits');
+        $other = IncidentSource::remote('senat_debates');
+        $this->incidents->raise($renamed, 'missed', Severity::Error, 'No success since…');
+        $this->incidents->raise($renamed, 'failed', Severity::Error, '1 call failed.');
+        $this->incidents->raise($other, 'call_failed', Severity::Error, 'Timeout.');
+
+        $tester = new CommandTester((new Application(self::$kernel))->find('monitoring:incident:resolve'));
+        $tester->execute(['--source' => ['app:import:portraits'], '--note' => 'Heartbeat renamed.']);
+
+        $tester->assertCommandIsSuccessful();
+        $this->assertSame(IncidentStatus::Resolved, $this->incident($renamed, 'missed')->getStatus());
+        $this->assertSame('Heartbeat renamed.', $this->incident($renamed, 'failed')->getNote());
+        $this->assertSame(IncidentStatus::Open, $this->incident($other, 'call_failed')->getStatus());
     }
 
     public function testClosedIncidentsAreDeletedAfterTheRetentionActiveOnesNever(): void
