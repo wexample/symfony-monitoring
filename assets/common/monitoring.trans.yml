@@ -12,3 +12,171 @@ fr:
       label: Un incident s'ouvre ou revient
       title: 'Incident : %source%, %code%'
       body: '%message% (%change%, %severity%)'
+
+zh:
+  notification:
+    group: 监控
+    incident:
+      label: 一个事件已开启或重新出现
+      title: '事件 : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+ar:
+  notification:
+    group: الإشراف
+    incident:
+      label: 'تم فتح أو إعادة فتح حادث'
+      title: 'حادث : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+hi:
+  notification:
+    group: निगरानी
+    incident:
+      label: 'एक घटना खुलती है या लौटती है'
+      title: 'घटना : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+he:
+  notification:
+    group: פיקוח
+    incident:
+      label: 'אירוע נפתח או חוזר'
+      title: 'אירוע : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+fa:
+  notification:
+    group: نظارت
+    incident:
+      label: 'یک حادثه باز می‌شود یا به حالت قبل برمی‌گردد'
+      title: 'حادثه : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+ur:
+  notification:
+    group: نگرانی
+    incident:
+      label: 'ایک واقعہ کھلتا ہے یا واپس آتا ہے'
+      title: 'واقعہ : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+ja:
+  notification:
+    group: 監視
+    incident:
+      label: インシデントが発生または再発しました
+      title: 'インシデント : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+ko:
+  notification:
+    group: 감독
+    incident:
+      label: '사건이 열리거나 복귀합니다'
+      title: '사건 : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+bn:
+  notification:
+    group: সুপারভিশন
+    incident:
+      label: 'একটি ঘটনা খুলছে বা ফিরে আসছে'
+      title: 'ঘটনা : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+th:
+  notification:
+    group: การดูแล
+    incident:
+      label: มีเหตุการณ์เกิดขึ้นหรือกลับมาอีกครั้ง
+      title: 'เหตุการณ์ : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+de:
+  notification:
+    group: Überwachung
+    incident:
+      label: 'Ein Vorfall wird eröffnet oder tritt erneut auf'
+      title: 'Vorfall : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+fi:
+  notification:
+    group: Valvonta
+    incident:
+      label: 'Tapahtuma avautuu tai palaa takaisin'
+      title: 'Tapahtuma : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+ru:
+  notification:
+    group: Супервизия
+    incident:
+      label: 'Инцидент открыт или возвращен'
+      title: 'Инцидент : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+pl:
+  notification:
+    group: Nadzór
+    incident:
+      label: 'Incydent się otwiera lub powraca'
+      title: 'Incydent : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+es:
+  notification:
+    group: Supervisión
+    incident:
+      label: 'Se abre o regresa un incidente'
+      title: 'Incidente : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+it:
+  notification:
+    group: Supervisione
+    incident:
+      label: 'Un incidente si apre o ritorna'
+      title: 'Incidente : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+pt_BR:
+  notification:
+    group: Supervisão
+    incident:
+      label: 'Um incidente é aberto ou retorna'
+      title: 'Incidente: %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+tr:
+  notification:
+    group: Gözetim
+    incident:
+      label: 'Bir olay açılıyor veya geri dönüyor'
+      title: 'Olay : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+vi:
+  notification:
+    group: 'Giám sát'
+    incident:
+      label: 'Một sự cố được mở hoặc quay lại'
+      title: 'Sự cố : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+id:
+  notification:
+    group: Pengawasan
+    incident:
+      label: 'Sebuah insiden terbuka atau kembali'
+      title: 'Insiden : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
+
+nl:
+  notification:
+    group: Toezicht
+    incident:
+      label: 'Een incident wordt geopend of komt terug'
+      title: 'Incident : %source%, %code%'
+      body: '%message% (%change%, %severity%)'
