@@ -4,6 +4,7 @@ namespace Wexample\SymfonyMonitoring\Repository;
 
 use Doctrine\ORM\QueryBuilder;
 use Wexample\SymfonyHelpers\Repository\AbstractRepository;
+use Wexample\SymfonyMonitoring\Class\IncidentSource;
 use Wexample\SymfonyMonitoring\Entity\Incident;
 use Wexample\SymfonyMonitoring\Entity\Traits\Manipulator\IncidentEntityManipulatorTrait;
 use Wexample\SymfonyMonitoring\Enum\IncidentStatus;
@@ -83,6 +84,28 @@ class IncidentRepository extends AbstractRepository
             ->andWhere('incident.sourceKey = :sourceKey')
             ->setParameter('sourceKey', $sourceKey)
             ->orderBy('incident.lastSeenAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * The incidents of one source — a remote, a heartbeat —, whatever became
+     * of them, the last seen first: what the page of that source tells of it.
+     *
+     * @return list<Incident>
+     */
+    public function findBySource(
+        IncidentSource $source,
+        int $limit = 10
+    ): array {
+        return $this->createQueryBuilder('incident')
+            ->where('incident.sourceType = :type')
+            ->andWhere('incident.sourceKey = :key')
+            ->setParameter('type', $source->type)
+            ->setParameter('key', $source->key)
+            ->orderBy('incident.lastSeenAt', 'DESC')
+            ->addOrderBy('incident.id', 'DESC')
+            ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
     }

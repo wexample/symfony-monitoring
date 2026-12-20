@@ -99,6 +99,25 @@ class IncidentTest extends KernelTestCase
         $this->assertSame(2, $this->repository->countByStatuses([IncidentStatus::Open]), 'Two files, two incidents.');
     }
 
+    public function testTheIncidentsOfOneSourceAreReadWhateverBecameOfThem(): void
+    {
+        $source = IncidentSource::remote('senat_debates');
+
+        $this->incidents->raise($source, 'down', Severity::Error, 'HTTP 503.');
+        $this->incidents->recover($source, 'down');
+        $this->incidents->raise($source, 'misdated_report', Severity::Warning, 'Dated after today.');
+        // The same key under another type, and another remote: neither is this source.
+        $this->incidents->raise(IncidentSource::heartbeat('senat_debates'), 'late', Severity::Error, 'Late.');
+        $this->incidents->raise(IncidentSource::remote('dila_an_debates'), 'down', Severity::Error, 'HTTP 503.');
+
+        $found = $this->repository->findBySource($source);
+
+        $this->assertEqualsCanonicalizing(['down', 'misdated_report'], array_map(static fn (Incident $incident): string => $incident->getCode(), $found));
+        $this->assertContains(IncidentStatus::Resolved, array_map(static fn (Incident $incident): IncidentStatus => $incident->getStatus(), $found));
+        $this->assertCount(1, $this->repository->findBySource($source, 1));
+        $this->assertSame([], $this->repository->findBySource(IncidentSource::remote('unknown')));
+    }
+
     public function testDecisionsAreKeptWithTheirAuthorAndAnIgnoredIncidentOnlyCounts(): void
     {
         $source = IncidentSource::remote('senat_debates');
