@@ -7,7 +7,9 @@ use Wexample\SymfonyActivity\WexampleSymfonyActivityBundle;
 use Wexample\SymfonyHelpers\DependencyInjection\AbstractWexampleSymfonyExtension;
 use Wexample\SymfonyMonitoring\EventSubscriber\IncidentAlertSubscriber;
 use Wexample\SymfonyMonitoring\EventSubscriber\IncidentHistorySubscriber;
+use Wexample\SymfonyMonitoring\Service\IncidentRetentionPolicy;
 use Wexample\SymfonyNotification\Class\NotificationCategory;
+use Wexample\SymfonyRetention\WexampleSymfonyRetentionBundle;
 
 class WexampleSymfonyMonitoringExtension extends AbstractWexampleSymfonyExtension
 {
@@ -58,6 +60,11 @@ class WexampleSymfonyMonitoringExtension extends AbstractWexampleSymfonyExtensio
         // the kernel's bundles: the container given here knows no other extension.
         if (! in_array(WexampleSymfonyActivityBundle::class, $container->getParameter('kernel.bundles'), true)) {
             $container->removeDefinition(IncidentHistorySubscriber::class);
+        }
+
+        // The same for the rotation, symfony-retention's: without it the purge runs by this bundle's own command.
+        if (! in_array(WexampleSymfonyRetentionBundle::class, $container->getParameter('kernel.bundles'), true)) {
+            $container->removeDefinition(IncidentRetentionPolicy::class);
         }
     }
 }

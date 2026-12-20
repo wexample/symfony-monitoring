@@ -16,6 +16,7 @@ use Wexample\SymfonyMonitoring\Enum\IncidentStatus;
 use Wexample\SymfonyMonitoring\Repository\IncidentRepository;
 use Wexample\SymfonyMonitoring\Service\HeartbeatService;
 use Wexample\SymfonyMonitoring\Service\IncidentPurgeService;
+use Wexample\SymfonyMonitoring\Service\IncidentRetentionPolicy;
 use Wexample\SymfonyMonitoring\Service\IncidentService;
 use Wexample\SymfonyMonitoring\Tests\Fixtures\App\Entity\Member;
 use Wexample\SymfonyNotification\Entity\Notification;
@@ -175,6 +176,11 @@ class IncidentTest extends KernelTestCase
         $this->assertSame(IncidentStatus::Resolved, $this->incident($renamed, 'missed')->getStatus());
         $this->assertSame('Heartbeat renamed.', $this->incident($renamed, 'failed')->getNote());
         $this->assertSame(IncidentStatus::Open, $this->incident($other, 'call_failed')->getStatus());
+    }
+
+    public function testWithoutSymfonyRetentionTheApplicationBuildsAndPurgesByItsOwnCommand(): void
+    {
+        $this->assertFalse(self::getContainer()->has(IncidentRetentionPolicy::class));
     }
 
     public function testClosedIncidentsAreDeletedAfterTheRetentionActiveOnesNever(): void

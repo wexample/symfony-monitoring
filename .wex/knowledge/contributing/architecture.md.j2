@@ -20,7 +20,9 @@ Under `Wexample\SymfonyMonitoring\` (PSR-4 on `src/`).
 
 ### Retention
 
-{{ path("src/Service/IncidentPurgeService.php") }} deletes the closed incidents older than `retention_days`, an active one never; {{ path("src/Command/MonitoringPurgeCommand.php") }} runs it, daily on the Scheduler.
+{{ path("src/Service/IncidentPurgeService.php") }} deletes the closed incidents older than `retention_days`, an active one never — 0 keeps them for good; {{ path("src/Command/MonitoringPurgeCommand.php") }} runs it, daily on the Scheduler.
+
+{{ path("src/Service/IncidentRetentionPolicy.php") }} is the same purge as a policy of `symfony-retention` (`monitoring_incidents`), registered when the application has that bundle and removed by the extension otherwise, as the history subscriber is without `symfony-activity`: the incidents then expire in the one pass of every retention of the application, where it may also say how long they are kept.
 
 ### Tests
 

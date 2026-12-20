@@ -13,7 +13,8 @@ use Wexample\SymfonyMonitoring\Enum\IncidentStatus;
 
 /**
  * Deletes the incidents closed — resolved or ignored — for longer than the
- * retention. An active incident is never deleted, however old.
+ * retention (`retention_days`, 0 to keep them for good). An active incident is
+ * never deleted, however old.
  */
 class IncidentPurgeService
 {
@@ -25,14 +26,28 @@ class IncidentPurgeService
     }
 
     /**
+     * The days a closed incident is kept; null when they are kept for good.
+     */
+    public function getRetentionDays(): ?int
+    {
+        return 0 === $this->retentionDays ? null : $this->retentionDays;
+    }
+
+    /**
      * @return int|null the incidents deleted; null when nothing expires
      */
     public function purge(): ?int
     {
-        if (null === $this->retentionDays) {
-            return null;
-        }
+        $days = $this->getRetentionDays();
 
+        return null === $days ? null : $this->purgeBefore(new DateTimeImmutable(sprintf('-%d days', $days), new DateTimeZone('UTC')));
+    }
+
+    /**
+     * @return int the incidents deleted: those closed before $before
+     */
+    public function purgeBefore(DateTimeImmutable $before): int
+    {
         $metadata = $this->entityManager->getClassMetadata(Incident::class);
         $column = $metadata->getColumnName(...);
 
@@ -41,7 +56,7 @@ class IncidentPurgeService
             .' WHERE '.$column('status').' IN (:closed) AND '.$column('statusChangedAt').' < :before',
             [
                 'closed' => [IncidentStatus::Resolved->value, IncidentStatus::Ignored->value],
-                'before' => new DateTimeImmutable(sprintf('-%d days', $this->retentionDays), new DateTimeZone('UTC')),
+                'before' => $before->setTimezone(new DateTimeZone('UTC')),
             ],
             ['closed' => ArrayParameterType::STRING, 'before' => Types::DATETIME_IMMUTABLE]
         );

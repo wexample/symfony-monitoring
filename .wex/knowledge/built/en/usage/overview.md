@@ -10,7 +10,7 @@ wexample_symfony_monitoring:
       label: Sénat import
       every: '26 hours'        # how often it must succeed at least
       severity: error          # of the incident it opens when it does not
-  retention_days: 180          # closed incidents deleted after; null keeps them
+  retention_days: 180          # closed incidents deleted after; 0 keeps them
 ```
 
 The alert is the notification category `monitoring.incident`, declared by the bundle: the recipients turn it off on their preferences page like any other; its link opens the incident when symfony-monitoring-ds is installed.

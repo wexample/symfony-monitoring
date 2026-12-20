@@ -53,9 +53,9 @@ class Configuration implements ConfigurationInterface
                     ->end()
                 ->end()
                 ->integerNode('retention_days')
-                    ->info('Closed incidents — resolved, ignored — are deleted after this many days; null keeps them.')
+                    ->info('Closed incidents — resolved, ignored — are deleted after this many days; 0 keeps them.')
                     ->defaultValue(180)
-                    ->min(1)
+                    ->min(0)
                 ->end()
             ->end();
 

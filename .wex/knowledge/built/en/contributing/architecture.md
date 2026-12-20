@@ -20,7 +20,9 @@ src/Entity/Heartbeat.php keeps the last success and failure of a key declared in
 
 ### Retention
 
-src/Service/IncidentPurgeService.php deletes the closed incidents older than `retention_days`, an active one never; src/Command/MonitoringPurgeCommand.php runs it, daily on the Scheduler.
+src/Service/IncidentPurgeService.php deletes the closed incidents older than `retention_days`, an active one never — 0 keeps them for good; src/Command/MonitoringPurgeCommand.php runs it, daily on the Scheduler.
+
+src/Service/IncidentRetentionPolicy.php is the same purge as a policy of `symfony-retention` (`monitoring_incidents`), registered when the application has that bundle and removed by the extension otherwise, as the history subscriber is without `symfony-activity`: the incidents then expire in the one pass of every retention of the application, where it may also say how long they are kept.
 
 ### Tests
 
