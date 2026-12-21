@@ -8,8 +8,8 @@ use Symfony\Component\Filesystem\Filesystem;
 use Wexample\Pseudocode\Parser\ParserContext;
 use Wexample\Pseudocode\Resolver\ReflectionInheritanceResolver;
 use Wexample\SymfonyApi\Command\ExportEntitiesCommand;
-use Wexample\SymfonyPseudocode\Generator\SymfonyPseudocodeGenerator;
 use Wexample\SymfonyMonitoring\Entity\PendingSignal;
+use Wexample\SymfonyPseudocode\Generator\SymfonyPseudocodeGenerator;
 
 /**
  * What the package ships of its entity says what its mapping says: exported
