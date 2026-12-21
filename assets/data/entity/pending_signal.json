@@ -1,0 +1,332 @@
+{
+    "name": "pending_signal",
+    "type": "class",
+    "description": "What a remote told about itself in another process — a Python one —,\nwaiting for this application to read it: php-remote's RemoteSignal, a row.\nPendingSignalConsumer hands each to the application as if it had been told\nhere, then deletes it: opening, reopening and alerting an incident stay\nwritten once, in IncidentService.\nExported with its table and columns (assets/data/entity/pending_signal.json):\nwexample-remote-orm writes it through the entity it generates from it.",
+    "properties": [
+        {
+            "name": "id",
+            "type": "Symfony\\Component\\Uid\\Uuid",
+            "orm": {
+                "kind": "field",
+                "column": "id",
+                "type": "uuid",
+                "nullable": false,
+                "unique": true,
+                "id": true,
+                "generated": false
+            }
+        },
+        {
+            "name": "remoteKey",
+            "type": "string",
+            "orm": {
+                "kind": "field",
+                "column": "remote_key",
+                "type": "string",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 128
+            }
+        },
+        {
+            "name": "kind",
+            "type": "string",
+            "orm": {
+                "kind": "field",
+                "column": "kind",
+                "type": "string",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 16
+            }
+        },
+        {
+            "name": "code",
+            "type": "string",
+            "orm": {
+                "kind": "field",
+                "column": "code",
+                "type": "string",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 128
+            }
+        },
+        {
+            "name": "message",
+            "type": "string",
+            "default": "",
+            "orm": {
+                "kind": "field",
+                "column": "message",
+                "type": "text",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            }
+        },
+        {
+            "name": "context",
+            "type": "array",
+            "description": "scalar|null>",
+            "default": [],
+            "orm": {
+                "kind": "field",
+                "column": "context",
+                "type": "json",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            }
+        },
+        {
+            "name": "fingerprint",
+            "type": "string",
+            "nullable": true,
+            "default": null,
+            "orm": {
+                "kind": "field",
+                "column": "fingerprint",
+                "type": "string",
+                "nullable": true,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 255
+            }
+        },
+        {
+            "name": "occurredAt",
+            "type": "DateTimeImmutable",
+            "orm": {
+                "kind": "field",
+                "column": "occurred_at",
+                "type": "datetime_immutable",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            }
+        }
+    ],
+    "methods": [
+        {
+            "type": "method",
+            "name": "__construct"
+        },
+        {
+            "type": "method",
+            "name": "buildEntityPath",
+            "parameters": [
+                {
+                    "type": "string",
+                    "name": "className"
+                }
+            ],
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEntityKeyName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getEntityShortName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getId",
+            "return": {
+                "type": "Symfony\\Component\\Uid\\Uuid"
+            }
+        },
+        {
+            "type": "method",
+            "name": "setId",
+            "parameters": [
+                {
+                    "type": "Symfony\\Component\\Uid\\Uuid",
+                    "name": "id"
+                }
+            ],
+            "return": {
+                "type": "void"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getTableizedName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getCamelName",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getRemoteKey",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getKind",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getCode",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getMessage",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getContext",
+            "description": "",
+            "return": {
+                "type": "array",
+                "description": "scalar|null>"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getFingerprint",
+            "return": {
+                "type": "string"
+            }
+        },
+        {
+            "type": "method",
+            "name": "getOccurredAt",
+            "return": {
+                "type": "DateTimeImmutable"
+            }
+        }
+    ],
+    "orm": {
+        "class": "Wexample\\SymfonyMonitoring\\Entity\\PendingSignal",
+        "table": "monitoring_pending_signal",
+        "identifier": [
+            "id"
+        ],
+        "indexes": {
+            "monitoring_pending_signal_occurred": {
+                "columns": [
+                    "occurred_at"
+                ]
+            }
+        },
+        "unique_constraints": [],
+        "fields": {
+            "id": {
+                "kind": "field",
+                "column": "id",
+                "type": "uuid",
+                "nullable": false,
+                "unique": true,
+                "id": true,
+                "generated": false
+            },
+            "remoteKey": {
+                "kind": "field",
+                "column": "remote_key",
+                "type": "string",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 128
+            },
+            "kind": {
+                "kind": "field",
+                "column": "kind",
+                "type": "string",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 16
+            },
+            "code": {
+                "kind": "field",
+                "column": "code",
+                "type": "string",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 128
+            },
+            "message": {
+                "kind": "field",
+                "column": "message",
+                "type": "text",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            },
+            "context": {
+                "kind": "field",
+                "column": "context",
+                "type": "json",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            },
+            "fingerprint": {
+                "kind": "field",
+                "column": "fingerprint",
+                "type": "string",
+                "nullable": true,
+                "unique": false,
+                "id": false,
+                "generated": false,
+                "length": 255
+            },
+            "occurredAt": {
+                "kind": "field",
+                "column": "occurred_at",
+                "type": "datetime_immutable",
+                "nullable": false,
+                "unique": false,
+                "id": false,
+                "generated": false
+            }
+        },
+        "associations": []
+    }
+}

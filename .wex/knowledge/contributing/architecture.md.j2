@@ -18,6 +18,10 @@ Under `Wexample\SymfonyMonitoring\` (PSR-4 on `src/`).
 
 {{ path("src/Entity/Heartbeat.php") }} keeps the last success and failure of a key declared in the configuration ({{ path("src/Class/HeartbeatDefinition.php") }}). {{ path("src/Service/HeartbeatService.php") }} writes it through the connection, for the same reason as the reports. `getStates()` gives each declared heartbeat as it stands ({{ path("src/Class/HeartbeatState.php") }}: since when it is counted, whether it is late) — what the watch acts on and a screen shows; `watch()` is an `#[AsPeriodicTask('10 minutes')]`.
 
+### Signals of another process
+
+{{ path("src/Entity/PendingSignal.php") }} is a `RemoteSignal` as a row, the table a Python process writes in: this bundle declares it, the other process writes through the entity `wexample-remote-orm` generates from its export ({{ path("assets/data/entity/pending_signal.json") }}, `api:export:entities --with-orm`, checked against the mapping by `EntityExportTest`). {{ path("src/Service/PendingSignalConsumer.php") }} dispatches each as a `RemoteSignal`, so that {{ path("src/EventSubscriber/RemoteSignalSubscriber.php") }} handles it like any other — opening, reopening and alerting stay written once —, by when it happened, then deletes it; {{ path("src/Command/MonitoringSignalsConsumeCommand.php") }} runs it every minute. It does not log the signal again: the process that told it did.
+
 ### Retention
 
 {{ path("src/Service/IncidentPurgeService.php") }} deletes the closed incidents older than `retention_days`, an active one never — 0 keeps them for good; {{ path("src/Command/MonitoringPurgeCommand.php") }} runs it, daily on the Scheduler.

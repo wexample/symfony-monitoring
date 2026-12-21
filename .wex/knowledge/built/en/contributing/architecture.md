@@ -18,6 +18,10 @@ src/Service/IncidentService.php holds two kinds of writes. Reports — `raise()`
 
 src/Entity/Heartbeat.php keeps the last success and failure of a key declared in the configuration (src/Class/HeartbeatDefinition.php). src/Service/HeartbeatService.php writes it through the connection, for the same reason as the reports. `getStates()` gives each declared heartbeat as it stands (src/Class/HeartbeatState.php: since when it is counted, whether it is late) — what the watch acts on and a screen shows; `watch()` is an `#[AsPeriodicTask('10 minutes')]`.
 
+### Signals of another process
+
+src/Entity/PendingSignal.php is a `RemoteSignal` as a row, the table a Python process writes in: this bundle declares it, the other process writes through the entity `wexample-remote-orm` generates from its export (assets/data/entity/pending_signal.json, `api:export:entities --with-orm`, checked against the mapping by `EntityExportTest`). src/Service/PendingSignalConsumer.php dispatches each as a `RemoteSignal`, so that src/EventSubscriber/RemoteSignalSubscriber.php handles it like any other — opening, reopening and alerting stay written once —, by when it happened, then deletes it; src/Command/MonitoringSignalsConsumeCommand.php runs it every minute. It does not log the signal again: the process that told it did.
+
 ### Retention
 
 src/Service/IncidentPurgeService.php deletes the closed incidents older than `retention_days`, an active one never — 0 keeps them for good; src/Command/MonitoringPurgeCommand.php runs it, daily on the Scheduler.

@@ -19,6 +19,10 @@ The alert is the notification category `monitoring.incident`, declared by the bu
 
 Nothing to do: every remote reporting through php-remote's `RemoteReporter` — the guard, the registry, the `symfony-remote-*` packages — is followed. A failure opens an `error`, an anomaly a `warning`, a recovery closes the incident of its code. The signal's fingerprint tells two anomalies of one code apart: two misdated reports, two incidents.
 
+### Remotes of another process
+
+A Python process reporting its remotes (`wexample-remote`) leaves its signals in `monitoring_pending_signal`, through `wexample-remote-orm`. Every minute on the Scheduler — or by hand, `bin/console monitoring:signals:consume` — they are handed to this application, the oldest first, as if they had been told here: the same incidents, the same alerts. Each is deleted once read; one that cannot be read is logged and deleted, so that it never holds the others back.
+
 ## Heartbeats
 
 ```php
