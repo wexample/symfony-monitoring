@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-monitoring",
   "description": "Incidents followed until someone deals with them — opened by what reports them, the remotes first, closed by hand or when the cause goes away — and heartbeats for what must keep running",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -31,7 +31,7 @@
     "wexample/php-pseudocode": ">=3.1.0",
     "wexample/php-remote": ">=5.0.0",
     "wexample/symfony-check": ">=4.0.8",
-    "wexample/symfony-helpers": ">=20.0.0",
+    "wexample/symfony-helpers": ">=20.1.0",
     "wexample/symfony-notification": ">=2.2.1",
     "wexample/symfony-pseudocode": ">=4.0.2",
     "wexample/symfony-user": ">=29.0.0"
