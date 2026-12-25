@@ -3,6 +3,7 @@
 namespace Wexample\SymfonyMonitoring\Entity;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Wexample\SymfonyHelpers\Entity\AbstractEntity;
@@ -46,16 +47,25 @@ class Heartbeat extends AbstractEntity
 
     public function getWatchedSince(): DateTimeImmutable
     {
-        return $this->watchedSince;
+        return self::inUtc($this->watchedSince);
     }
 
     public function getLastSuccessAt(): ?DateTimeImmutable
     {
-        return $this->lastSuccessAt;
+        return null === $this->lastSuccessAt ? null : self::inUtc($this->lastSuccessAt);
     }
 
     public function getLastFailureAt(): ?DateTimeImmutable
     {
-        return $this->lastFailureAt;
+        return null === $this->lastFailureAt ? null : self::inUtc($this->lastFailureAt);
+    }
+
+    /**
+     * Written in UTC, read back by Doctrine in the server's own zone: the same
+     * wall time, said in UTC again — a heartbeat is judged late on it.
+     */
+    private static function inUtc(DateTimeImmutable $date): DateTimeImmutable
+    {
+        return new DateTimeImmutable($date->format('Y-m-d H:i:s.u'), new DateTimeZone('UTC'));
     }
 }

@@ -3,6 +3,7 @@
 namespace Wexample\SymfonyMonitoring\Entity;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Wexample\SymfonyCheck\Enum\Severity;
@@ -164,17 +165,17 @@ class Incident extends AbstractEntity
 
     public function getFirstSeenAt(): DateTimeImmutable
     {
-        return $this->firstSeenAt;
+        return self::inUtc($this->firstSeenAt);
     }
 
     public function getLastSeenAt(): DateTimeImmutable
     {
-        return $this->lastSeenAt;
+        return self::inUtc($this->lastSeenAt);
     }
 
     public function getStatusChangedAt(): ?DateTimeImmutable
     {
-        return $this->statusChangedAt;
+        return null === $this->statusChangedAt ? null : self::inUtc($this->statusChangedAt);
     }
 
     public function getStatusChangedBy(): ?UserEntityInterface
@@ -202,5 +203,14 @@ class Incident extends AbstractEntity
         $this->note = $note;
 
         return $this;
+    }
+
+    /**
+     * Written in UTC, read back by Doctrine in the server's own zone: the same
+     * wall time, said in UTC again.
+     */
+    private static function inUtc(DateTimeImmutable $date): DateTimeImmutable
+    {
+        return new DateTimeImmutable($date->format('Y-m-d H:i:s.u'), new DateTimeZone('UTC'));
     }
 }

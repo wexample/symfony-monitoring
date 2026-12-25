@@ -2,6 +2,8 @@
 
 namespace Wexample\SymfonyMonitoring\Tests\Integration;
 
+use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
@@ -9,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Tester\CommandTester;
 use Wexample\PhpRemote\Class\RemoteReporter;
 use Wexample\SymfonyCheck\Enum\Severity;
+use Wexample\SymfonyMonitoring\Class\HeartbeatState;
 use Wexample\SymfonyMonitoring\Class\IncidentSource;
 use Wexample\SymfonyMonitoring\Entity\Heartbeat;
 use Wexample\SymfonyMonitoring\Entity\Incident;
@@ -180,6 +183,44 @@ class IncidentTest extends KernelTestCase
         $this->assertNotNull($this->entityManager->getRepository(Heartbeat::class)->findOneBy(['key' => 'app:import:nightly-run'])->getLastSuccessAt());
     }
 
+    public function testAHeartbeatIsJudgedOnTheInstantOfItsLastSuccessWhereverTheServerStands(): void
+    {
+        /** @var HeartbeatService $heartbeats */
+        $heartbeats = self::getContainer()->get('test.heartbeat_service');
+        $heartbeats->beat('app:import:nightly-run');
+
+        // East of UTC, a success an hour short of its day is not late yet; west of it, one an hour past is.
+        foreach (['Pacific/Kiritimati' => '-23 hours', 'America/Los_Angeles' => '-25 hours'] as $zone => $ago) {
+            $succeededAt = new DateTimeImmutable($ago, new DateTimeZone('UTC'));
+            // As beat() writes it: through the connection, in UTC.
+            $this->entityManager->getConnection()->executeStatement(
+                'UPDATE monitoring_heartbeat SET last_success_at = :at',
+                ['at' => $succeededAt->format('Y-m-d H:i:s')]
+            );
+            $this->entityManager->clear();
+
+            $state = $this->inZone($zone, static fn (): HeartbeatState => $heartbeats->getStates()['app:import:nightly-run']);
+
+            $this->assertSame('-25 hours' === $ago, $state->late, $zone);
+            $this->assertSame($succeededAt->getTimestamp(), $state->lastSuccessAt->getTimestamp(), $zone);
+        }
+    }
+
+    public function testAnIncidentIsDatedAtTheInstantItWasSeenWhereverTheServerStands(): void
+    {
+        $source = IncidentSource::remote('senat_debates');
+        $now = time();
+
+        $this->incidents->raise($source, 'down', Severity::Error, 'HTTP 503.');
+        $this->incidents->recover($source, 'down');
+
+        $incident = $this->inZone('Pacific/Kiritimati', fn (): Incident => $this->incident($source, 'down'));
+
+        foreach ([$incident->getFirstSeenAt(), $incident->getLastSeenAt(), $incident->getStatusChangedAt()] as $date) {
+            $this->assertEqualsWithDelta($now, $date->getTimestamp(), 60);
+        }
+    }
+
     public function testTheCommandResolvesASourcesActiveIncidents(): void
     {
         $renamed = IncidentSource::heartbeat('app:import:portraits');
@@ -229,5 +270,26 @@ class IncidentTest extends KernelTestCase
     private function countAlerts(): int
     {
         return $this->entityManager->getRepository(Notification::class)->count([]);
+    }
+
+    /**
+     * What $read reads on a server whose own zone is $zone.
+     *
+     * @template T
+     *
+     * @param callable(): T $read
+     *
+     * @return T
+     */
+    private function inZone(string $zone, callable $read): mixed
+    {
+        $own = date_default_timezone_get();
+        date_default_timezone_set($zone);
+
+        try {
+            return $read();
+        } finally {
+            date_default_timezone_set($own);
+        }
     }
 }
