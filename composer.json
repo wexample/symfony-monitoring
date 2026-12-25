@@ -41,11 +41,6 @@
     "wexample/symfony-api": ">=26.0.3",
     "wexample/symfony-retention": ">=1.0.1"
   },
-  "suggest": {
-    "wexample/symfony-activity": "To keep each change of an incident's status in its history.",
-    "wexample/symfony-monitoring-ds": "The screens: the incidents, their decisions, the heartbeats.",
-    "wexample/symfony-retention": "To let the closed incidents expire in the one pass of every retention of the application."
-  },
   "repositories": [
     {
       "type": "path",
